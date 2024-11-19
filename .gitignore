@@ -1,0 +1,17 @@
+yelp_dataset/yelp_academic_dataset_business.json
+yelp_dataset/yelp_academic_dataset_checkin.json
+yelp_dataset/yelp_academic_dataset_tip.json
+yelp_dataset/yelp_academic_dataset_user.json
+yelp_dataset/yelp_academic_dataset_review.json
+yelp_dataset/Dataset_User_Agreement.pdf
+temp/arizona_businesses.parquet/.part-00000-1bfb57f8-252e-4e87-be51-d24e71784a26-c000.snappy.parquet.crc
+temp/arizona_businesses.parquet/.part-00001-1bfb57f8-252e-4e87-be51-d24e71784a26-c000.snappy.parquet.crc
+temp/arizona_businesses.parquet/.part-00002-1bfb57f8-252e-4e87-be51-d24e71784a26-c000.snappy.parquet.crc
+temp/arizona_businesses.parquet/.part-00003-1bfb57f8-252e-4e87-be51-d24e71784a26-c000.snappy.parquet.crc
+temp/arizona_businesses.parquet/_SUCCESS
+temp/arizona_businesses.parquet/._SUCCESS.crc
+temp/arizona_businesses.parquet/part-00000-1bfb57f8-252e-4e87-be51-d24e71784a26-c000.snappy.parquet
+temp/arizona_businesses.parquet/part-00001-1bfb57f8-252e-4e87-be51-d24e71784a26-c000.snappy.parquet
+temp/arizona_businesses.parquet/part-00002-1bfb57f8-252e-4e87-be51-d24e71784a26-c000.snappy.parquet
+temp/arizona_businesses.parquet/part-00003-1bfb57f8-252e-4e87-be51-d24e71784a26-c000.snappy.parquet
+test.ipynb
