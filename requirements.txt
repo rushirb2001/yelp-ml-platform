@@ -1,0 +1,14 @@
+# Core Data Processing
+pyspark==3.5.0
+pandas==2.1.0
+numpy==1.26.0
+
+# NLP & Text Processing
+nltk==3.8.1
+
+# Visualization
+matplotlib==3.8.0
+
+# Jupyter
+jupyter==1.0.0
+ipykernel==6.26.0
