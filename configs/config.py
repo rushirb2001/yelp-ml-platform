@@ -19,3 +19,12 @@ SPARK_MASTER = "local[*]"
 BUSINESS_FILE = "yelp_academic_dataset_business.json"
 REVIEW_FILE = "yelp_academic_dataset_review.json"
 USER_FILE = "yelp_academic_dataset_user.json"
+
+# Processed data files
+ARIZONA_BUSINESSES_PARQUET = PROCESSED_DATA_DIR / "arizona_businesses.parquet"
+RESTAURANT_BUSINESSES_PARQUET = PROCESSED_DATA_DIR / "restaurant_businesses.parquet"
+
+# Analysis settings
+DEFAULT_STATE = "AZ"
+DEFAULT_CATEGORY = "Restaurants"
+TOP_N_USERS = 10
