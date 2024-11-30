@@ -2,7 +2,8 @@
 Data preprocessing utilities for Yelp dataset
 """
 from pyspark.sql import DataFrame
-from pyspark.sql.functions import col, explode, lower, trim
+from pyspark.sql.functions import col, explode, lower, trim, split
+from pyspark.sql.types import ArrayType
 
 
 class YelpDataPreprocessor:
@@ -36,8 +37,17 @@ class YelpDataPreprocessor:
         Returns:
             Filtered dataframe containing businesses with the specified category
         """
-        # Explode categories array and filter
-        df_exploded = df.withColumn("category", explode(col("categories")))
+        # Check if categories is array or string
+        categories_type = df.schema["categories"].dataType
+        
+        if isinstance(categories_type, ArrayType):
+            # Categories is already an array, explode it
+            df_exploded = df.withColumn("category", explode(col("categories")))
+        else:
+            # Categories is a string, split by comma first
+            df_exploded = df.withColumn("category", explode(split(col("categories"), ", ")))
+        
+        # Filter by category
         filtered = df_exploded.filter(
             lower(trim(col("category"))).contains(category.lower())
         )

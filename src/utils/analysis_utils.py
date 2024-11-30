@@ -2,7 +2,8 @@
 Analysis utility functions
 """
 from pyspark.sql import DataFrame
-from pyspark.sql.functions import col, count, avg, desc
+from pyspark.sql.functions import col, count, avg, desc, explode, split
+from pyspark.sql.types import ArrayType
 
 
 def get_top_users_by_reviews(df: DataFrame, n: int = 10) -> DataFrame:
@@ -49,9 +50,17 @@ def get_category_distribution(df: DataFrame) -> DataFrame:
     Returns:
         Dataframe with category counts
     """
-    from pyspark.sql.functions import explode
+    # Check if categories is array or string
+    categories_type = df.schema["categories"].dataType
     
-    return df.select(explode(col("categories")).alias("category")) \
+    if isinstance(categories_type, ArrayType):
+        # Categories is already an array, explode it
+        categories_df = df.select(explode(col("categories")).alias("category"))
+    else:
+        # Categories is a string, split by comma first
+        categories_df = df.select(explode(split(col("categories"), ", ")).alias("category"))
+    
+    return categories_df \
         .groupBy("category") \
         .count() \
         .orderBy(desc("count"))
