@@ -21,5 +21,14 @@ env/
 # OS
 .DS_Store
 
+# Data files
+data/processed/*.parquet/
+data/interim/
+
+# Spark
+metastore_db/
+spark-warehouse/
+derby.log
+
 # Large data files (too big for GitHub)
 data/raw/*.json
