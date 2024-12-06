@@ -24,6 +24,7 @@ env/
 # Data files
 data/processed/*.parquet/
 data/interim/
+data/processed
 
 # Spark
 metastore_db/
