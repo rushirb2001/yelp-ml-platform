@@ -28,3 +28,9 @@ RESTAURANT_BUSINESSES_PARQUET = PROCESSED_DATA_DIR / "restaurant_businesses.parq
 DEFAULT_STATE = "AZ"
 DEFAULT_CATEGORY = "Restaurants"
 TOP_N_USERS = 10
+
+# Model paths
+MODELS_DIR = PROCESSED_DATA_DIR / "models"
+RECOMMENDER_MODEL_PATH = MODELS_DIR / "recommender_model"
+SENTIMENT_MODEL_PATH = MODELS_DIR / "sentiment_model"
+MODEL_EVALUATION_PATH = PROCESSED_DATA_DIR / "model_evaluation_results.json"
