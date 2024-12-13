@@ -33,3 +33,7 @@ derby.log
 
 # Large data files (too big for GitHub)
 data/raw/*.json
+
+# MLflow
+mlruns/
+mlartifacts/

@@ -12,3 +12,11 @@ matplotlib==3.8.0
 # Jupyter
 jupyter==1.0.0
 ipykernel==6.26.0
+
+# MLOps
+mlflow==2.9.2
+
+# API
+fastapi==0.104.1
+uvicorn==0.24.0
+pydantic==2.5.0
