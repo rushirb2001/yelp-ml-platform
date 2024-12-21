@@ -37,3 +37,7 @@ data/raw/*.json
 # MLflow
 mlruns/
 mlartifacts/
+
+# Docker
+.env
+docker-compose.override.yml

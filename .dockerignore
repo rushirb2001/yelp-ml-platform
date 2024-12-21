@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+.Python
+*.so
+venv/
+env/
+ENV/
+
+# Data (too large, should be mounted)
+data/raw/
+*.json
+*.csv
+
+# Git
+.git/
+.gitignore
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# MLflow
+mlruns/
+mlartifacts/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Documentation
+*.md
+docs/
+
+# Tests
+tests/
+
+# Notebooks
+notebooks/
+
+# Scripts (not needed in container)
+scripts/data_processing/
+scripts/models/
