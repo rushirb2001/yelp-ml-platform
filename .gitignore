@@ -41,3 +41,9 @@ mlartifacts/
 # Docker
 .env
 docker-compose.override.yml
+
+# Testing
+.pytest_cache/
+htmlcov/
+.coverage
+*.cover
