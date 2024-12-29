@@ -19,6 +19,12 @@ jobs:
       with:
         python-version: '3.11'
     
+    - name: Set up Java
+      uses: actions/setup-java@v3
+      with:
+        distribution: 'temurin'
+        java-version: '17'
+    
     - name: Cache pip packages
       uses: actions/cache@v3
       with:

@@ -1,10 +1,10 @@
 """
-Sample data fixtures for testing
+Pytest configuration and shared fixtures
 """
 import os
 import sys
-from pyspark.sql import SparkSession
 import pytest
+from pyspark.sql import SparkSession
 
 
 @pytest.fixture(scope="session")
@@ -12,18 +12,17 @@ def spark():
     """Create a Spark session for testing"""
     # Set Python path to avoid version mismatch
     python_path = sys.executable
-    os.environ["PYSPARK_PYTHON"] = python_path
-    os.environ["PYSPARK_DRIVER_PYTHON"] = python_path
-
-    spark = (
-        SparkSession.builder.appName("YelpMLPlatformTest")
-        .master("local[2]")
-        .config("spark.sql.shuffle.partitions", "2")
+    os.environ['PYSPARK_PYTHON'] = python_path
+    os.environ['PYSPARK_DRIVER_PYTHON'] = python_path
+    
+    spark = SparkSession.builder \
+        .appName("YelpMLPlatformTest") \
+        .master("local[2]") \
+        .config("spark.sql.shuffle.partitions", "2") \
         .getOrCreate()
-    )
-
+    
     yield spark
-
+    
     spark.stop()
 
 

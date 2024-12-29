@@ -26,7 +26,9 @@ RUN python -c "import nltk; nltk.download('punkt'); nltk.download('stopwords'); 
 # Copy application code
 COPY src/ ./src/
 COPY configs/ ./configs/
-COPY data/processed/ ./data/processed/
+
+# Create data directories (will be mounted as volumes)
+RUN mkdir -p ./data/processed
 
 # Expose port
 EXPOSE 8000
