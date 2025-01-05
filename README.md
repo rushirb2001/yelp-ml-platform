@@ -7,10 +7,13 @@ A production-ready machine learning platform for business recommendations and se
 [![Docker Build](https://github.com/rushirb2001/yelp-ml-platform/actions/workflows/docker.yml/badge.svg)](https://github.com/rushirb2001/yelp-ml-platform/actions/workflows/docker.yml)
 [![Python 3.11](https://img.shields.io/badge/python-3.11-blue.svg)](https://www.python.org/downloads/release/python-3110/)
 
+---
 
 ## Overview
 
 This project demonstrates end-to-end ML engineering capabilities including data processing, model training, API development, containerization, and CI/CD automation. The platform processes millions of Yelp reviews to provide business recommendations and sentiment analysis through a REST API.
+
+---
 
 ## Key Features
 
@@ -35,6 +38,8 @@ This project demonstrates end-to-end ML engineering capabilities including data 
 - Code quality checks with Black, isort, and Flake8
 - Docker image building and deployment automation
 
+---
+
 ## Project Structure
 ```
 yelp-ml-platform/
@@ -53,6 +58,8 @@ yelp-ml-platform/
 ```
 
 For detailed project structure, see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+
+---
 
 ## Quick Start
 
@@ -88,6 +95,8 @@ conda activate yelp-ml-platform
 ```
 
 For detailed setup instructions, see [docs/SETUP.md](docs/SETUP.md)
+
+---
 
 ## Usage
 
@@ -139,6 +148,8 @@ For complete API documentation, see [docs/API.md](docs/API.md)
 
 For detailed model evaluation, see [docs/MODELS.md](docs/MODELS.md)
 
+---
+
 ## Development
 
 ### Running Tests
@@ -174,6 +185,8 @@ mlflow ui --port 5001
 # View experiments at http://localhost:5001
 ```
 
+---
+
 ## Deployment
 
 ### Docker Deployment
@@ -194,6 +207,8 @@ The project includes automated workflows for:
 - Docker image building
 
 All workflows are defined in `.github/workflows/`
+
+---
 
 ## Technical Stack
 
@@ -217,22 +232,60 @@ All workflows are defined in `.github/workflows/`
 - Pandas 2.1.0
 - NumPy 1.26.0
 
+---
+
 ## Project Timeline
 
 This project was developed over 16 weeks (November 2024 - March 2025) following a structured development plan with distinct phases for data engineering, ML model development, API creation, testing, and deployment automation.
 
+---
+
 ## License
 
-MIT License - see LICENSE file for details
+This project is licensed under a **Custom Research and Educational License**. 
 
-## Contact
+**Key Points:**
+- View and study the code freely
+- Use for educational purposes
+- Reference in academic papers
+- Copying/forking requires written permission
+- Commercial use requires written permission
+  - Modification and redistribution require written permission
 
-Rushir Bhavsar
-- GitHub: [@rushirb2001](https://github.com/rushirb2001)
-- LinkedIn: [Your LinkedIn]
-- Email: rushirbhavsar@gmail.com
+**To request permission:** Contact rushirbhavsar@gmail.com
+
+See the [LICENSE](LICENSE) file for complete terms.
+
+---
 
 ## Acknowledgments
 
-- Yelp Dataset: https://www.yelp.com/dataset
-- Dataset used for academic and portfolio purposes
+- Yelp for providing the open dataset
+- Apache Spark and PySpark communities
+- FastAPI and Uvicorn teams
+- MLflow for experiment tracking capabilities
+- Open-source contributors and maintainers
+
+---
+
+## References
+
+1. Koren, Y., Bell, R., & Volinsky, C. (2009). "Matrix Factorization Techniques for Recommender Systems." *Computer*, 42(8), 30-37.
+
+2. Zaharia, M., et al. (2016). "Apache Spark: A Unified Engine for Big Data Processing." *Communications of the ACM*, 59(11), 56-65.
+
+3. Hosmer, D. W., Lemeshow, S., & Sturdivant, R. X. (2013). "Applied Logistic Regression." *Wiley Series in Probability and Statistics*.
+
+4. Yelp Dataset. (2024). "Yelp Open Dataset." Retrieved from https://www.yelp.com/dataset
+
+---
+
+## Support
+
+For questions, issues, or suggestions:
+
+- Email: rushirbhavsar@gmail.com
+- Issues: [GitHub Issues](https://github.com/rushirb2001/yelp-ml-platform/issues)
+- Discussions: [GitHub Discussions](https://github.com/rushirb2001/yelp-ml-platform/discussions)
+
+---

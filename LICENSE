@@ -1,0 +1,43 @@
+MIT License (Academic and Research Use Only)
+
+Copyright (c) 2024-2025 Rushir Bhavsar
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to use
+the Software for academic, educational, and research purposes only, subject to
+the following conditions:
+
+ACADEMIC AND RESEARCH USE ONLY:
+This software and associated documentation may be used solely for:
+- Academic research and study
+- Educational purposes
+- Portfolio demonstration
+- Personal learning and development
+
+COMMERCIAL USE RESTRICTION:
+Commercial use, including but not limited to:
+- Use in production systems for business purposes
+- Integration into commercial products or services
+- Use by corporations or for-profit entities
+- Revenue-generating applications
+
+is NOT permitted without explicit written permission from the copyright holder.
+
+DATA USAGE:
+This project uses the Yelp Open Dataset, which is subject to its own license
+terms. Users must comply with Yelp's dataset license agreement available at:
+https://www.yelp.com/dataset/documentation/licensing
+
+ATTRIBUTION:
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+For commercial use inquiries, please contact: [your.email@example.com]
