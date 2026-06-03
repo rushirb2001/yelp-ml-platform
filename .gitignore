@@ -10,8 +10,15 @@ __pycache__/
 
 # Environment
 venv/
+.venv/
 env/
 .env
+
+# Local Claude project instructions (not version-controlled)
+CLAUDE.md
+
+# Local run logs (disposable; real results are in eval/results/ + bench/results/ JSONs)
+bench/logs/
 
 # IDE
 .vscode/

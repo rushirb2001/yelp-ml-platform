@@ -9,6 +9,8 @@ from pathlib import Path
 project_root = Path(__file__).parent.parent.parent
 sys.path.insert(0, str(project_root))
 
+from pyspark.sql.functions import broadcast
+
 from src.utils.spark_utils import get_spark_session, stop_spark_session
 from src.data.loader import YelpDataLoader
 from src.data.preprocessing import YelpDataPreprocessor
@@ -34,13 +36,14 @@ def main():
     # Load Arizona businesses
     arizona_business_path = str(PROCESSED_DATA_DIR / "arizona_businesses.parquet")
     business_df = preprocessor.load_parquet(spark, arizona_business_path)
-    arizona_business_ids = [row[0] for row in business_df.select("business_id").collect()]
-    print(f"   Arizona businesses: {len(arizona_business_ids)}")
-    
-    # Load reviews and filter for Arizona
+    # Distinct business_id keys for a broadcast join (avoids driver-side collect + .isin)
+    arizona_biz_ids = business_df.select("business_id").distinct()
+    print(f"   Arizona businesses: {arizona_biz_ids.count()}")
+
+    # Load reviews and filter for Arizona via broadcast join (small side broadcast)
     print("\n3. Loading and filtering reviews...")
     review_df = loader.load_review_data()
-    arizona_reviews = review_df.filter(review_df.business_id.isin(arizona_business_ids))
+    arizona_reviews = review_df.join(broadcast(arizona_biz_ids), "business_id")
     print(f"   Arizona reviews: {arizona_reviews.count()}")
     
     # Sample for training (use subset for faster training)

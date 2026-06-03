@@ -81,7 +81,7 @@ async def health_check():
 
 
 @app.post("/predict/sentiment", response_model=SentimentResponse)
-async def predict_sentiment(request: SentimentRequest):
+def predict_sentiment(request: SentimentRequest):
     """
     Predict sentiment for review text
 
@@ -98,7 +98,7 @@ async def predict_sentiment(request: SentimentRequest):
 
 
 @app.post("/business/info", response_model=BusinessInfoResponse)
-async def get_business_info(request: BusinessInfoRequest):
+def get_business_info(request: BusinessInfoRequest):
     """
     Get business information
 

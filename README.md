@@ -136,17 +136,21 @@ For complete API documentation, see [docs/API.md](docs/API.md)
 
 ## Model Performance
 
-**Recommendation System (ALS)**
-- RMSE: 3.32
-- MAE: 2.79
+Measured end-to-end on the full Yelp Open Dataset (6,990,280 reviews). Full methodology,
+held-out split sizes, resource config, and reproduce commands are in [RESULTS.md](RESULTS.md).
 
-**Sentiment Classifier (Logistic Regression)**
-- Accuracy: 82.9%
-- F1 Score: 82.3%
-- Precision: 81.9%
-- Recall: 82.9%
+**Recommendation System (ALS, 4.39 M interactions / 287 K users / 148 K items, 5-core)**
+- RMSE: **1.17** (bias-augmented matrix factorization; 1.33 tuned plain ALS) at 99.8% test coverage
+- Top-N ranking (implicit ALS): **Recall@10 5.5% — 6.2× a most-popular baseline**; NDCG@10 3.7%, MAP@10 2.2%
 
-For detailed model evaluation, see [docs/MODELS.md](docs/MODELS.md)
+**Sentiment Classifier (TF-IDF + Logistic Regression, 1.4 M labeled reviews, 3-class)**
+- Accuracy: **86.3%** (vs 67.0% majority-class baseline); macro-F1: 0.70
+- Class-weighted variant: macro-F1 **0.73**, neutral-class recall raised 0.24 → 0.65
+
+**Serving** — numpy-exported inference path (100% prediction parity vs the Spark model):
+- p99 **0.11 ms**, 34,000+ predictions/sec (in-process Spark path is ~290 ms/request)
+
+For detailed model evaluation, see [docs/MODELS.md](docs/MODELS.md) and [RESULTS.md](RESULTS.md)
 
 ---
 

@@ -9,6 +9,8 @@ from pathlib import Path
 project_root = Path(__file__).parent.parent.parent
 sys.path.insert(0, str(project_root))
 
+from pyspark.sql.functions import broadcast
+
 from src.utils.spark_utils import get_spark_session, stop_spark_session
 from src.data.loader import YelpDataLoader
 from src.data.preprocessing import YelpDataPreprocessor
@@ -30,10 +32,11 @@ def evaluate_recommender(spark, evaluator: ModelEvaluator):
     
     arizona_business_path = str(PROCESSED_DATA_DIR / "arizona_businesses.parquet")
     business_df = preprocessor.load_parquet(spark, arizona_business_path)
-    arizona_business_ids = [row[0] for row in business_df.select("business_id").collect()]
-    
+    # Distinct business_id keys for a broadcast join (avoids driver-side collect + .isin)
+    arizona_biz_ids = business_df.select("business_id").distinct()
+
     review_df = loader.load_review_data()
-    arizona_reviews = review_df.filter(review_df.business_id.isin(arizona_business_ids))
+    arizona_reviews = review_df.join(broadcast(arizona_biz_ids), "business_id")
     sampled_reviews = arizona_reviews.sample(withReplacement=False, fraction=0.1, seed=42)
     
     # Prepare and split data
@@ -47,11 +50,13 @@ def evaluate_recommender(spark, evaluator: ModelEvaluator):
     
     print("Evaluating recommender...")
     metrics = recommender.evaluate(test_df)
-    
-    # Add to evaluator
+
+    # evaluate() now returns extra provenance keys (n_test_total/coverage/pred stats);
+    # ModelEvaluator formats every value as a float, so pass only scalar numerics.
+    scalar_metrics = {k: v for k, v in metrics.items() if isinstance(v, (int, float))}
     evaluator.add_model_results(
         "Collaborative_Filtering_Recommender",
-        metrics,
+        scalar_metrics,
         {"rank": 10, "max_iter": 10, "reg_param": 0.1}
     )
     
@@ -72,10 +77,11 @@ def evaluate_sentiment(spark, evaluator: ModelEvaluator):
     
     arizona_business_path = str(PROCESSED_DATA_DIR / "arizona_businesses.parquet")
     business_df = preprocessor.load_parquet(spark, arizona_business_path)
-    arizona_business_ids = [row[0] for row in business_df.select("business_id").collect()]
-    
+    # Distinct business_id keys for a broadcast join (avoids driver-side collect + .isin)
+    arizona_biz_ids = business_df.select("business_id").distinct()
+
     review_df = loader.load_review_data()
-    arizona_reviews = review_df.filter(review_df.business_id.isin(arizona_business_ids))
+    arizona_reviews = review_df.join(broadcast(arizona_biz_ids), "business_id")
     sampled_reviews = arizona_reviews.sample(withReplacement=False, fraction=0.05, seed=42)
     
     # Prepare and split data
@@ -89,11 +95,13 @@ def evaluate_sentiment(spark, evaluator: ModelEvaluator):
     
     print("Evaluating sentiment classifier...")
     metrics = classifier.evaluate(test_df)
-    
-    # Add to evaluator
+
+    # evaluate() now returns nested per_class/class_distribution dicts in addition to
+    # scalars; ModelEvaluator formats every value as a float, so pass only scalar numerics.
+    scalar_metrics = {k: v for k, v in metrics.items() if isinstance(v, (int, float))}
     evaluator.add_model_results(
         "Sentiment_Classifier",
-        metrics,
+        scalar_metrics,
         {"max_iter": 10, "reg_param": 0.01}
     )
     

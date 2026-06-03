@@ -1,0 +1,31 @@
+{
+  "task": "sentiment_numpy_parity",
+  "git_commit": "ba76dbaf6decfcc2ac44889d4fd0168b7b5aba28",
+  "git_tree_dirty": true,
+  "timestamp": "2026-06-03T02:55:11.898482+00:00",
+  "elapsed_seconds": 12.687,
+  "model_path": "/Users/rushirbhavsar/Main/code/git-commits/yelp-ml-platform/data/processed/sentiment_model",
+  "artifact_dir": "/Users/rushirbhavsar/Main/code/git-commits/yelp-ml-platform/data/processed/sentiment_fast",
+  "parquet": "/Users/rushirbhavsar/Main/code/git-commits/yelp-ml-platform/data/processed/reviews_full.parquet",
+  "num_parity_requested": 2000,
+  "rows_compared": 2000,
+  "seed": 42,
+  "label_agreement_pct": 100.0,
+  "exact_agreements": 2000,
+  "mean_abs_diff_positive_confidence": 1.8843973869870796e-17,
+  "max_abs_diff_positive_confidence": 4.440892098500626e-16,
+  "target_agreement_pct": 99.0,
+  "target_met": true,
+  "empty_string_token_in_vocab": true,
+  "whitespace_only_vocab_count": 0,
+  "sample_disagreements": [],
+  "provenance": {
+    "cpu_count": 8,
+    "platform": "macOS-26.5.1-arm64-arm-64bit",
+    "python_version": "3.11.15",
+    "python_executable": "/Users/rushirbhavsar/Main/code/git-commits/yelp-ml-platform/.venv/bin/python",
+    "spark_version": "3.5.0"
+  },
+  "vocab_size": 5000,
+  "num_classes": 3
+}

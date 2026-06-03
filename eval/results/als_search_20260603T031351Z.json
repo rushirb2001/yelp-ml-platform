@@ -1,0 +1,213 @@
+{
+  "task": "als_hyperparameter_search",
+  "model_type": "explicit_als",
+  "objective": "minimize validation rating RMSE; report untouched TEST RMSE as headline",
+  "git_commit": "ba76dbaf6decfcc2ac44889d4fd0168b7b5aba28",
+  "git_tree_dirty": true,
+  "timestamp": "2026-06-03T02:58:40.473673+00:00",
+  "elapsed_seconds": 910.385,
+  "hardware": {
+    "cpu_count": 8,
+    "total_ram_bytes": 17179869184,
+    "platform": "macOS-26.5.1-arm64-arm-64bit",
+    "python_version": "3.11.15",
+    "python_executable": "/Users/rushirbhavsar/Main/code/git-commits/yelp-ml-platform/.venv/bin/python"
+  },
+  "spark_config": {
+    "master": "local[*]",
+    "driver.memory": "10g",
+    "sql.shuffle.partitions": "64",
+    "defaultParallelism": 8,
+    "serializer": "KryoSerializer",
+    "adaptive.enabled": "true"
+  },
+  "dataset": {
+    "path": "data/processed/reviews_full.parquet",
+    "raw_interactions": 6990280,
+    "sample_fraction": 1.0,
+    "kcore": {
+      "method": "single-pass approximate k-core",
+      "min_user_interactions": 5,
+      "min_item_interactions": 5,
+      "interactions": 4392169,
+      "users": 287116,
+      "items": 148523
+    },
+    "indexed_interactions": 4392169
+  },
+  "split": {
+    "method": "randomSplit (seeded, parent cached+materialized before split)",
+    "weights": {
+      "train": 0.7,
+      "validation": 0.15,
+      "test": 0.15
+    },
+    "seed": 42,
+    "train_size": 3075013,
+    "validation_size": 658155,
+    "test_size": 659001,
+    "trainval_size": 3733168
+  },
+  "grid": {
+    "ranks": [
+      10,
+      30,
+      50
+    ],
+    "reg_params": [
+      0.01,
+      0.05,
+      0.1
+    ],
+    "max_iter": 10,
+    "cold_start_strategy": "drop",
+    "implicit_prefs": false,
+    "n_configs": 9
+  },
+  "selection": {
+    "criterion": "lowest validation rmse subject to val_coverage > min_coverage",
+    "min_coverage": 0.5,
+    "coverage_constraint_satisfied": true,
+    "selected_config": {
+      "rank": 50,
+      "reg_param": 0.1,
+      "max_iter": 10,
+      "val_rmse": 1.3711997712911628,
+      "val_mae": 1.0894280177902245,
+      "val_coverage": 0.9959249720810447,
+      "val_n_eval": 655473,
+      "val_n_test_total": 658155,
+      "eligible": true,
+      "elapsed_seconds": 110.168
+    }
+  },
+  "search_table": [
+    {
+      "rank": 10,
+      "reg_param": 0.01,
+      "max_iter": 10,
+      "val_rmse": 2.1539093013384067,
+      "val_mae": 1.5608149808685117,
+      "val_coverage": 0.9959249720810447,
+      "val_n_eval": 655473,
+      "val_n_test_total": 658155,
+      "eligible": true,
+      "elapsed_seconds": 78.181
+    },
+    {
+      "rank": 10,
+      "reg_param": 0.05,
+      "max_iter": 10,
+      "val_rmse": 1.5945347524543159,
+      "val_mae": 1.2090298886138255,
+      "val_coverage": 0.9959249720810447,
+      "val_n_eval": 655473,
+      "val_n_test_total": 658155,
+      "eligible": true,
+      "elapsed_seconds": 53.597
+    },
+    {
+      "rank": 10,
+      "reg_param": 0.1,
+      "max_iter": 10,
+      "val_rmse": 1.4478969583589965,
+      "val_mae": 1.1123016741646283,
+      "val_coverage": 0.9959249720810447,
+      "val_n_eval": 655473,
+      "val_n_test_total": 658155,
+      "eligible": true,
+      "elapsed_seconds": 53.551
+    },
+    {
+      "rank": 30,
+      "reg_param": 0.01,
+      "max_iter": 10,
+      "val_rmse": 1.8491493565906347,
+      "val_mae": 1.441374219638043,
+      "val_coverage": 0.9959249720810447,
+      "val_n_eval": 655473,
+      "val_n_test_total": 658155,
+      "eligible": true,
+      "elapsed_seconds": 71.13
+    },
+    {
+      "rank": 30,
+      "reg_param": 0.05,
+      "max_iter": 10,
+      "val_rmse": 1.4781752767671552,
+      "val_mae": 1.1568367622305633,
+      "val_coverage": 0.9959249720810447,
+      "val_n_eval": 655473,
+      "val_n_test_total": 658155,
+      "eligible": true,
+      "elapsed_seconds": 72.549
+    },
+    {
+      "rank": 30,
+      "reg_param": 0.1,
+      "max_iter": 10,
+      "val_rmse": 1.3876189266038434,
+      "val_mae": 1.0950318621917774,
+      "val_coverage": 0.9959249720810447,
+      "val_n_eval": 655473,
+      "val_n_test_total": 658155,
+      "eligible": true,
+      "elapsed_seconds": 76.576
+    },
+    {
+      "rank": 50,
+      "reg_param": 0.01,
+      "max_iter": 10,
+      "val_rmse": 1.7046988638650329,
+      "val_mae": 1.3373394277531707,
+      "val_coverage": 0.9959249720810447,
+      "val_n_eval": 655473,
+      "val_n_test_total": 658155,
+      "eligible": true,
+      "elapsed_seconds": 117.979
+    },
+    {
+      "rank": 50,
+      "reg_param": 0.05,
+      "max_iter": 10,
+      "val_rmse": 1.4415784471788202,
+      "val_mae": 1.1359372807163635,
+      "val_coverage": 0.9959249720810447,
+      "val_n_eval": 655473,
+      "val_n_test_total": 658155,
+      "eligible": true,
+      "elapsed_seconds": 119.532
+    },
+    {
+      "rank": 50,
+      "reg_param": 0.1,
+      "max_iter": 10,
+      "val_rmse": 1.3711997712911628,
+      "val_mae": 1.0894280177902245,
+      "val_coverage": 0.9959249720810447,
+      "val_n_eval": 655473,
+      "val_n_test_total": 658155,
+      "eligible": true,
+      "elapsed_seconds": 110.168
+    }
+  ],
+  "final_test_metrics": {
+    "rmse": 1.3279556770509275,
+    "mae": 1.05558693394845,
+    "n_test_total": 659001,
+    "n_eval": 657801,
+    "coverage": 0.9981790619437604,
+    "prediction_min": -1.3612232208251953,
+    "prediction_max": 6.185946464538574,
+    "prediction_mean": 3.379837546267732,
+    "prediction_stddev": 0.9135812136464296
+  },
+  "retrain_error": null,
+  "baseline_reference": {
+    "note": "Untuned baseline reported ~1.44 RMSE at rank=10, regParam=0.1.",
+    "baseline_rmse": 1.44,
+    "baseline_rank": 10,
+    "baseline_reg_param": 0.1
+  },
+  "reproduce_command": "export JAVA_HOME=/Library/Java/JavaVirtualMachines/amazon-corretto-11.jdk/Contents/Home && .venv/bin/python -u eval/run_als_search.py --parquet data/processed/reviews_full.parquet --min-user-interactions 5 --min-item-interactions 5 --sample-fraction 1.0 --ranks 10 30 50 --reg-params 0.01 0.05 0.1 --max-iter 10 --min-coverage 0.5 --train-weight 0.7 --val-weight 0.15 --test-weight 0.15 --driver-memory 10g --shuffle-partitions 64 --seed 42"
+}

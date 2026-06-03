@@ -1,0 +1,107 @@
+{
+  "task": "sentiment_evaluation",
+  "git_commit": "ba76dbaf6decfcc2ac44889d4fd0168b7b5aba28",
+  "git_tree_dirty": true,
+  "timestamp": "2026-06-03T02:55:55.196662+00:00",
+  "elapsed_seconds": 115.586,
+  "hardware": {
+    "cpu_count": 8,
+    "total_ram_bytes": 17179869184,
+    "platform": "macOS-26.5.1-arm64-arm-64bit",
+    "python_version": "3.11.15",
+    "python_executable": "/Users/rushirbhavsar/Main/code/git-commits/yelp-ml-platform/.venv/bin/python"
+  },
+  "spark_config": {
+    "master": "local[*]",
+    "driver.memory": "10g",
+    "sql.shuffle.partitions": "64",
+    "defaultParallelism": 8,
+    "serializer": "KryoSerializer",
+    "adaptive.enabled": "true"
+  },
+  "dataset": {
+    "path": "data/processed/reviews_full.parquet",
+    "raw_reviews_nonnull_text": 6990280,
+    "sample_fraction": 0.2,
+    "prepared_labeled_reviews": 1397219,
+    "label_map": "1-2 stars -> 0 (neg), 3 -> 1 (neu), 4-5 -> 2 (pos)"
+  },
+  "split": {
+    "method": "randomSplit (seeded)",
+    "test_fraction": 0.2,
+    "seed": 42,
+    "train_size": 1116798,
+    "test_size": 280421
+  },
+  "hyperparameters": {
+    "model_type": "LogisticRegression",
+    "max_iter": 10,
+    "reg_param": 0.01,
+    "class_weighting": true,
+    "vocab_size": 5000,
+    "min_df": 2.0,
+    "features": "Tokenizer -> StopWordsRemover -> CountVectorizer -> IDF"
+  },
+  "metrics": {
+    "model": {
+      "accuracy": 0.824282061614501,
+      "f1": 0.8415749260449608,
+      "precision": 0.8710024825115061,
+      "recall": 0.824282061614501,
+      "macro_f1": 0.7294512314386972,
+      "per_class": {
+        "negative": {
+          "precision": 0.8376663843658618,
+          "recall": 0.8095686686331135,
+          "f1": 0.8233778880738845
+        },
+        "neutral": {
+          "precision": 0.35830436693435613,
+          "recall": 0.64550493054056,
+          "f1": 0.4608190740455269
+        },
+        "positive": {
+          "precision": 0.9583149563123577,
+          "recall": 0.8557924654836546,
+          "f1": 0.9041567321966801
+        }
+      },
+      "class_distribution": {
+        "negative": 64753,
+        "positive": 187882,
+        "neutral": 27786
+      }
+    },
+    "class_weights": {
+      "negative": 1.444307790197364,
+      "neutral": 3.3649338792924226,
+      "positive": 0.4974025279923038
+    },
+    "baseline_majority_class": {
+      "majority_class": 2,
+      "majority_class_name": "positive",
+      "train_majority_count": 748420,
+      "accuracy": 0.6699997503753286,
+      "macro_f1": 0.26746501018927205,
+      "per_class": {
+        "negative": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "neutral": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "positive": {
+          "precision": 0.6699997503753286,
+          "recall": 1.0,
+          "f1": 0.8023950305678161
+        }
+      }
+    },
+    "delta_macro_f1_model_minus_baseline": 0.4619862212494251
+  },
+  "reproduce_command": "export JAVA_HOME=/Library/Java/JavaVirtualMachines/amazon-corretto-11.jdk/Contents/Home && .venv/bin/python eval/run_sentiment_eval.py --parquet data/processed/reviews_full.parquet --sample-fraction 0.2 --max-iter 10 --reg-param 0.01 --test-fraction 0.2 --driver-memory 10g --shuffle-partitions 64 --seed 42 --class-weighting"
+}

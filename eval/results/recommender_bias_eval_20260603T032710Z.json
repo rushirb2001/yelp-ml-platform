@@ -1,0 +1,72 @@
+{
+  "task": "recommender_bias_augmented_eval",
+  "git_commit": "ba76dbaf6decfcc2ac44889d4fd0168b7b5aba28",
+  "git_tree_dirty": true,
+  "timestamp": "2026-06-03T03:27:10.966674+00:00",
+  "elapsed_seconds": 197.1,
+  "hardware": {
+    "cpu_count": 8,
+    "platform": "macOS-26.5.1-arm64-arm-64bit",
+    "python_version": "3.11.15"
+  },
+  "spark_config": {
+    "master": "local[*]",
+    "driver.memory": "10g",
+    "shuffle.partitions": 64
+  },
+  "model": "mu + b_user + b_item + ALS(residual), clamped to [1,5]; Koren-style baseline+factors",
+  "dataset": {
+    "path": "data/processed/reviews_full.parquet",
+    "kcore_interactions": 4392169,
+    "min_user_interactions": 5,
+    "min_item_interactions": 5
+  },
+  "split": {
+    "method": "randomSplit (seeded)",
+    "test_fraction": 0.2,
+    "seed": 42,
+    "train_size": 3514044,
+    "test_size": 878125
+  },
+  "hyperparameters": {
+    "rank": 50,
+    "max_iter": 10,
+    "reg_param": 0.1,
+    "bias_lambda": 10.0,
+    "clamp": [
+      1.0,
+      5.0
+    ]
+  },
+  "global_mean": 3.8250599594085903,
+  "coverage": 0.9976848398576512,
+  "ablation": {
+    "global_mean_only": {
+      "rmse": 1.3443896051271558,
+      "mae": 1.1018435488734977,
+      "n": 876092
+    },
+    "bias_baseline_only_clamped": {
+      "rmse": 1.168210982754397,
+      "mae": 0.9290965083503634,
+      "n": 876092
+    },
+    "plain_als_no_bias_clamped": {
+      "rmse": 1.3560284394052595,
+      "mae": 1.1021276540253233,
+      "n": 876092
+    },
+    "bias_plus_als_unclamped": {
+      "rmse": 1.1908983228765955,
+      "mae": 0.9296524331563588,
+      "n": 876092
+    },
+    "bias_plus_als_clamped": {
+      "rmse": 1.1905132757991452,
+      "mae": 0.9282080250869104,
+      "n": 876092
+    }
+  },
+  "headline_rmse": 1.1905132757991452,
+  "reproduce_command": "export JAVA_HOME=/Library/Java/JavaVirtualMachines/amazon-corretto-11.jdk/Contents/Home && .venv/bin/python -u eval/run_recommender_bias_eval.py --rank 50 --reg-param 0.1 --max-iter 10 --bias-lambda 10.0 --test-fraction 0.2 --seed 42"
+}
