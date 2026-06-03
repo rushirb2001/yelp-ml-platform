@@ -10,7 +10,7 @@ and provenance. Raw machine-readable outputs are in `eval/results/*.json` and
 | Field | Value |
 |---|---|
 | Run date | 2026-06-02 (MST) / 2026-06-03 UTC |
-| Git commit | `ba76dba` — **working tree dirty**: the eval/serving code under `eval/`, `bench/`, and `src/` was added/modified this session and is uncommitted. Each result JSON sets `git_tree_dirty: true`. Commit the tree to pin an exact hash to these numbers. |
+| Git commit | Code is committed at **`aafdaef`** on branch `eval/measured-results-2026-06-02` (local, not pushed). The result JSONs embed `git_commit: ba76dba` with `git_tree_dirty: true` because they were generated from the working tree *before* that commit — i.e. the exact code that produced every number is `aafdaef`. Re-running the reproduce commands from `aafdaef` regenerates these results. |
 | Hardware | Apple Silicon (arm64), macOS 26.5.1, **8 logical cores, 16 GB RAM**, single node |
 | Runtime | Python 3.11.15, PySpark 3.5.0, Java Corretto 11.0.26 (arm64) |
 | Spark | `local[*]` (8 cores), `spark.driver.memory=10g`, `shuffle.partitions=64`, Kryo, adaptive query execution |
