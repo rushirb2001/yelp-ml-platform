@@ -1,0 +1,53 @@
+{
+  "_note": "Superseded the prior 5-10% Arizona-only sub-sample numbers (RMSE 3.32 / acc 82.9%). These are measured on the FULL Yelp Open Dataset (6,990,280 reviews). Full provenance (split sizes, hardware, Spark config, reproduce commands, commit) in eval/results/*.json and RESULTS.md.",
+  "dataset": {
+    "total_reviews": 6990280,
+    "distinct_users": 1987929,
+    "distinct_businesses": 150346
+  },
+  "Collaborative_Filtering_Recommender": {
+    "dataset": "5-core filtered: 4,392,169 interactions / 287,116 users / 148,523 items",
+    "split": "random 80/20, seed 42 (train 3,514,044 / test 878,125)",
+    "rating_prediction": {
+      "rmse_plain_als_rank10": 1.4401,
+      "rmse_plain_als_tuned_rank50": 1.328,
+      "rmse_bias_augmented_mf": 1.1682,
+      "rmse_bias_plus_factors_clamped": 1.1905,
+      "mae_bias_augmented_mf": 0.9291,
+      "coverage": 0.9977,
+      "best_model": "bias-augmented MF (mu + b_user + b_item), clamped to [1,5]"
+    },
+    "ranking_implicit_als": {
+      "config": "rank 32, reg 0.05, alpha 10, implicitPrefs=true; 50,000 sampled users; relevant=held-out>=4 stars; seen-item excluded",
+      "recall_at_10": 0.0552,
+      "recall_at_20": 0.0858,
+      "precision_at_10": 0.0143,
+      "map_at_10": 0.0221,
+      "ndcg_at_10": 0.0372,
+      "popularity_baseline_recall_at_10": 0.009,
+      "lift_over_popularity_recall_at_10": 6.16
+    }
+  },
+  "Sentiment_Classifier": {
+    "dataset": "20% sample = 1,397,219 labeled reviews; test 280,421; classes pos 67.0% / neg 23.1% / neu 9.9%",
+    "labels": "1-2 stars -> 0 negative, 3 -> 1 neutral, 4-5 -> 2 positive",
+    "unweighted": {
+      "accuracy": 0.8627,
+      "macro_f1": 0.6968,
+      "weighted_f1": 0.8465,
+      "per_class_f1": {"negative": 0.8327, "neutral": 0.3301, "positive": 0.9276}
+    },
+    "class_weighted": {
+      "accuracy": 0.8243,
+      "macro_f1": 0.7295,
+      "per_class_f1": {"negative": 0.8234, "neutral": 0.4608, "positive": 0.9042},
+      "neutral_recall": 0.6455
+    },
+    "majority_class_baseline": {"accuracy": 0.67, "macro_f1": 0.2675},
+    "delta_macro_f1_vs_baseline": {"unweighted": 0.4293, "weighted": 0.462}
+  },
+  "Serving": {
+    "spark_in_process": {"p50_ms": 276, "p99_ms": 339, "throughput_req_s": 3.6, "max_sustained_req_s": 6},
+    "numpy_export": {"p50_ms": 0.012, "p99_ms": 0.11, "throughput_pred_s": 34116, "parity_vs_spark_pct": 100.0}
+  }
+}

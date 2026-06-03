@@ -1,0 +1,39 @@
+{
+  "sysinfo": {
+    "cpu_count": 8,
+    "total_ram_bytes": 17179869184,
+    "total_ram_gb": 16.0,
+    "platform": "macOS-26.5.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "processor": "arm",
+    "python_version": "3.11.15",
+    "python_executable": "/Users/rushirbhavsar/Main/code/git-commits/yelp-ml-platform/.venv/bin/python",
+    "pyspark_version": "3.5.0",
+    "java_version": "openjdk version \"11.0.26\" 2025-01-21 LTS",
+    "git_commit": "ba76dbaf6decfcc2ac44889d4fd0168b7b5aba28"
+  },
+  "input": "/Users/rushirbhavsar/Main/code/git-commits/yelp-ml-platform/data/raw/yelp_academic_dataset_review.json",
+  "input_size_bytes": 5341868833,
+  "rows": 6990280,
+  "n_runs": 3,
+  "per_run_seconds": [
+    19.226,
+    15.113,
+    14.212
+  ],
+  "per_run_rows_per_sec": [
+    363582.6,
+    462538.7,
+    491868.5
+  ],
+  "median_seconds": 15.113,
+  "median_rows_per_sec": 462538.7,
+  "median_mb_per_sec": 353.47,
+  "spark_config": {
+    "master": "local[*]",
+    "driver.memory": "10g",
+    "shuffle.partitions": "64",
+    "cores": 8
+  },
+  "note": "Timed region = read(JSON, explicit schema)+write(Parquet snappy). Run 1 cold-ish OS cache; later runs warm. Report median."
+}

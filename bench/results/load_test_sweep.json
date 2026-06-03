@@ -1,0 +1,117 @@
+{
+  "benchmark": "load_test",
+  "measures": "FULL REQUEST PATH (HTTP transport + FastAPI + in-process Spark inference)",
+  "timestamp_utc": "2026-06-03T02:40:19.108124+00:00",
+  "host": "http://127.0.0.1:8000",
+  "endpoint": "/predict/sentiment",
+  "duration_seconds": 20.0,
+  "warmup_seconds": 5.0,
+  "concurrency_levels": [
+    1,
+    4,
+    8,
+    16,
+    32
+  ],
+  "percentile_method": "nearest-rank",
+  "sysinfo": {
+    "cpu_count": 8,
+    "total_ram_bytes": 17179869184,
+    "total_ram_gb": 16.0,
+    "platform": "macOS-26.5.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "processor": "arm",
+    "python_version": "3.11.15",
+    "python_executable": "/Users/rushirbhavsar/Main/code/git-commits/yelp-ml-platform/.venv/bin/python",
+    "pyspark_version": "3.5.0",
+    "java_version": "openjdk version \"11.0.26\" 2025-01-21 LTS",
+    "git_commit": "ba76dbaf6decfcc2ac44889d4fd0168b7b5aba28"
+  },
+  "results": [
+    {
+      "concurrency": 1,
+      "method": "POST",
+      "measured_window_s": 20.179,
+      "total_requests": 68,
+      "successful_requests": 68,
+      "error_count": 0,
+      "errors_sample": [],
+      "throughput_req_per_s": 3.37,
+      "latency_ms": {
+        "p50": 291.08,
+        "p95": 331.51,
+        "p99": 465.42,
+        "max": 465.42,
+        "mean": 296.75
+      }
+    },
+    {
+      "concurrency": 4,
+      "method": "POST",
+      "measured_window_s": 20.498,
+      "total_requests": 104,
+      "successful_requests": 104,
+      "error_count": 0,
+      "errors_sample": [],
+      "throughput_req_per_s": 5.07,
+      "latency_ms": {
+        "p50": 745.19,
+        "p95": 1134.9,
+        "p99": 1223.56,
+        "max": 1332.53,
+        "mean": 781.95
+      }
+    },
+    {
+      "concurrency": 8,
+      "method": "POST",
+      "measured_window_s": 20.778,
+      "total_requests": 97,
+      "successful_requests": 97,
+      "error_count": 0,
+      "errors_sample": [],
+      "throughput_req_per_s": 4.67,
+      "latency_ms": {
+        "p50": 1515.24,
+        "p95": 2766.58,
+        "p99": 2891.77,
+        "max": 2891.77,
+        "mean": 1690.59
+      }
+    },
+    {
+      "concurrency": 16,
+      "method": "POST",
+      "measured_window_s": 21.927,
+      "total_requests": 127,
+      "successful_requests": 127,
+      "error_count": 0,
+      "errors_sample": [],
+      "throughput_req_per_s": 5.79,
+      "latency_ms": {
+        "p50": 2709.95,
+        "p95": 3112.1,
+        "p99": 3300.66,
+        "max": 3440.65,
+        "mean": 2693.02
+      }
+    },
+    {
+      "concurrency": 32,
+      "method": "POST",
+      "measured_window_s": 21.834,
+      "total_requests": 130,
+      "successful_requests": 130,
+      "error_count": 0,
+      "errors_sample": [],
+      "throughput_req_per_s": 5.95,
+      "latency_ms": {
+        "p50": 5148.9,
+        "p95": 6447.43,
+        "p99": 7082.32,
+        "max": 7205.53,
+        "mean": 5146.05
+      }
+    }
+  ]
+}

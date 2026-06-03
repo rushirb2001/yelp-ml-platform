@@ -1,0 +1,31 @@
+{
+  "benchmark": "latency_sklearn",
+  "measures": "INFERENCE-ONLY, pure numpy, NO Spark, NO HTTP",
+  "timestamp_utc": "2026-06-03T02:55:26.235701+00:00",
+  "artifact_dir": "/Users/rushirbhavsar/Main/code/git-commits/yelp-ml-platform/data/processed/sentiment_fast",
+  "num_calls": 2000,
+  "warmup_calls": 50,
+  "single_thread_throughput_calls_per_s": 34115.89,
+  "total_wall_s": 0.0586,
+  "percentile_method": "nearest-rank",
+  "latency_ms": {
+    "p50": 0.0118,
+    "p95": 0.0461,
+    "p99": 0.1117,
+    "max": 0.9738,
+    "mean": 0.029
+  },
+  "sysinfo": {
+    "cpu_count": 8,
+    "total_ram_bytes": 17179869184,
+    "total_ram_gb": 16.0,
+    "platform": "macOS-26.5.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "processor": "arm",
+    "python_version": "3.11.15",
+    "python_executable": "/Users/rushirbhavsar/Main/code/git-commits/yelp-ml-platform/.venv/bin/python",
+    "pyspark_version": "3.5.0",
+    "java_version": "openjdk version \"11.0.26\" 2025-01-21 LTS",
+    "git_commit": "ba76dbaf6decfcc2ac44889d4fd0168b7b5aba28"
+  }
+}

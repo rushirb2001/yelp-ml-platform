@@ -98,9 +98,11 @@ def main():
     print(f"   RMSE: {metrics['rmse']:.4f}")
     print(f"   MAE:  {metrics['mae']:.4f}")
     
-    # Log metrics to MLflow
+    # Log metrics to MLflow (evaluate() now returns extra provenance keys such as
+    # n_test_total/coverage and nullable prediction stats; log only scalar numerics)
     print("\n9. Logging metrics to MLflow...")
-    mlflow_tracker.log_metrics(metrics)
+    scalar_metrics = {k: v for k, v in metrics.items() if isinstance(v, (int, float))}
+    mlflow_tracker.log_metrics(scalar_metrics)
     
     # Save and log model
     print("\n10. Saving model...")

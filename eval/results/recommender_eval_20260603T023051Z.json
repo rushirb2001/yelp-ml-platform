@@ -1,0 +1,109 @@
+{
+  "task": "recommender_evaluation",
+  "git_commit": "ba76dbaf6decfcc2ac44889d4fd0168b7b5aba28",
+  "git_tree_dirty": true,
+  "timestamp": "2026-06-03T02:23:43.581594+00:00",
+  "elapsed_seconds": 428.011,
+  "hardware": {
+    "cpu_count": 8,
+    "total_ram_bytes": 17179869184,
+    "platform": "macOS-26.5.1-arm64-arm-64bit",
+    "python_version": "3.11.15",
+    "python_executable": "/Users/rushirbhavsar/Main/code/git-commits/yelp-ml-platform/.venv/bin/python"
+  },
+  "spark_config": {
+    "master": "local[*]",
+    "driver.memory": "10g",
+    "sql.shuffle.partitions": "64",
+    "defaultParallelism": 8,
+    "serializer": "KryoSerializer",
+    "adaptive.enabled": "true"
+  },
+  "dataset": {
+    "path": "data/processed/reviews_full.parquet",
+    "raw_interactions": 6990280,
+    "sample_fraction": 1.0,
+    "kcore": {
+      "method": "single-pass approximate k-core",
+      "min_user_interactions": 5,
+      "min_item_interactions": 5,
+      "interactions": 4392169,
+      "users": 287116,
+      "items": 148523
+    }
+  },
+  "split": {
+    "method": "randomSplit (seeded)",
+    "test_fraction": 0.2,
+    "seed": 42,
+    "train_size": 3514044,
+    "test_size": 878125
+  },
+  "hyperparameters": {
+    "rank": 32,
+    "max_iter": 10,
+    "reg_param": 0.05,
+    "cold_start_strategy": "drop",
+    "implicit_prefs": true,
+    "alpha": 10.0
+  },
+  "metrics": {
+    "regression": {
+      "applicable": false,
+      "note": "RMSE/MAE not applicable to implicit-feedback ALS (preference scores, not 1-5 ratings)"
+    },
+    "ranking": {
+      "10": {
+        "precision_at_k": 0.014282000000000019,
+        "recall_at_k": 0.05522708037870222,
+        "map_at_k": 0.02205378949987401,
+        "ndcg_at_k": 0.0372172477549632,
+        "precision_at_k_manual": 0.014282000000001568,
+        "recall_at_k_manual": 0.055227080378702186,
+        "map_at_k_manual": 0.02205378949987391,
+        "ndcg_at_k_manual": 0.037217247754962754
+      },
+      "20": {
+        "precision_at_k": 0.01136600000000001,
+        "recall_at_k": 0.08581207702622974,
+        "map_at_k": 0.024035233103946282,
+        "ndcg_at_k": 0.04634200370155936,
+        "precision_at_k_manual": 0.01136600000000049,
+        "recall_at_k_manual": 0.08581207702623,
+        "map_at_k_manual": 0.02403523310394594,
+        "ndcg_at_k_manual": 0.046342003701559095
+      },
+      "n_eval_users": 50000,
+      "n_qualifying_users": 203118,
+      "relevance_threshold": 4.0,
+      "max_k": 20,
+      "rec_n": 220
+    },
+    "ranking_popularity_baseline": {
+      "10": {
+        "precision_at_k": 0.00212,
+        "recall_at_k": 0.008968895268743766,
+        "map_at_k": 0.0033423989606953916,
+        "ndcg_at_k": 0.005764697092273696,
+        "precision_at_k_manual": 0.002119999999999968,
+        "recall_at_k_manual": 0.008968895268743745,
+        "map_at_k_manual": 0.0033423989606953864,
+        "ndcg_at_k_manual": 0.005764697092273707
+      },
+      "20": {
+        "precision_at_k": 0.0018870000000000017,
+        "recall_at_k": 0.015717308795423036,
+        "map_at_k": 0.0037616226334778514,
+        "ndcg_at_k": 0.007771527614105184,
+        "precision_at_k_manual": 0.001886999999999942,
+        "recall_at_k_manual": 0.01571730879542306,
+        "map_at_k_manual": 0.00376162263347784,
+        "ndcg_at_k_manual": 0.007771527614105192
+      },
+      "n_eval_users": 50000,
+      "n_qualifying_users": 203118,
+      "method": "most_popular_items (non-personalized)"
+    }
+  },
+  "reproduce_command": "export JAVA_HOME=/Library/Java/JavaVirtualMachines/amazon-corretto-11.jdk/Contents/Home && .venv/bin/python eval/run_recommender_eval.py --parquet data/processed/reviews_full.parquet --min-user-interactions 5 --min-item-interactions 5 --sample-fraction 1.0 --rank 32 --max-iter 10 --reg-param 0.05 --implicit-prefs --alpha 10.0 --test-fraction 0.2 --ranking-user-sample 50000 --driver-memory 10g --shuffle-partitions 64 --seed 42"
+}

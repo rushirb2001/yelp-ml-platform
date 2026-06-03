@@ -97,9 +97,11 @@ def main():
     print(f"   Precision: {metrics['precision']:.4f}")
     print(f"   Recall:    {metrics['recall']:.4f}")
     
-    # Log metrics to MLflow
+    # Log metrics to MLflow (evaluate() now returns nested per_class/class_distribution
+    # dicts in addition to scalars; log only the scalar numeric metrics)
     print("\n9. Logging metrics to MLflow...")
-    mlflow_tracker.log_metrics(metrics)
+    scalar_metrics = {k: v for k, v in metrics.items() if isinstance(v, (int, float))}
+    mlflow_tracker.log_metrics(scalar_metrics)
     
     # Save model
     print("\n10. Saving model...")
